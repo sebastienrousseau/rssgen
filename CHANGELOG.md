@@ -4,6 +4,17 @@ All notable changes to `rss-gen` are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **The API docs move to docs.rssgen.co**, on Cloudflare Workers instead
+  of GitHub Pages, through the shared `docs.yml` with `host:
+  cloudflare`. `/` and `/rss_gen` answer with a 301 to
+  `/rss_gen/index.html`, every page gets security headers, a missing
+  page gets a 404 status, and doc.rssgen.co answers with a 301 to the
+  same path on docs.rssgen.co.
+
 ## [0.0.14] - Unreleased
 
 ### Added

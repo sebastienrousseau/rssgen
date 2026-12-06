@@ -39,23 +39,22 @@ jobs:
       language: rust
 
   docs:
-    if: github.ref == 'refs/heads/main'
-    # Publishes via actions/deploy-pages (the modern, workflow-driven
-    # GitHub Pages flow) — supersedes the legacy gh-pages branch push.
-    # The `cname` input is bundled into the upload-pages-artifact tarball
-    # so the custom domain stays bound across every deploy. The
-    # repository Pages source has been switched to `build_type=workflow`;
-    # the `gh-pages` branch is retired.
-    uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@3f9978aba68e59da1bd5a58d12fbaf142679fe5f # main 2026-11-07
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    with:
-      type: rust
-      redirect-crate: rss-gen
-      cname: doc.rssgen.co
-
+      # docs.yml's GitHub Pages job asks for pages and id-token write, and
+      # GitHub checks that at startup even though host: cloudflare skips
+      # the job; the repository default would grant write to everything.
+      permissions:
+        contents: read
+        actions: read
+        pages: write
+        id-token: write
+      uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@main
+      with:
+        type: rust
+        redirect-crate: rss_gen
+        host: cloudflare
+        domain: docs.rssgen.co
+      secrets: inherit
+  
   # ----------------------------------------------------------------------
   # MSRV: the published `rust-version = "1.89.0"` floor must keep
   # building. Without this lane, transient dep updates can silently
@@ -166,7 +165,7 @@ jobs:
         with:
           key: llvm-cov
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2
         with:
           tool: cargo-llvm-cov
       - name: cargo llvm-cov

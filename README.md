@@ -457,7 +457,7 @@ Coordinated-disclosure contact and policy live in `CONTRIBUTING.md`.
 | [`.github/SECURITY.md`](.github/SECURITY.md) | Coordinated-disclosure policy. |
 | [`AUTHORS.md`](AUTHORS.md) | Contributor roll. |
 | [docs.rs/rss-gen](https://docs.rs/rss-gen) | Generated API reference for the published version (100 % coverage). |
-| [`doc.rssgen.co`](https://doc.rssgen.co) | Live docs published from `main` via `actions/deploy-pages`. |
+| [`docs.rssgen.co`](https://docs.rssgen.co) | Live docs published from `main` to Cloudflare Workers via the shared pipelines `docs.yml`. |
 
 ---
 

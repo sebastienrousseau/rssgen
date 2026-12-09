@@ -12,6 +12,8 @@ ci: ## Run full CI pipeline locally (format, lint, test, docs, audit, msrv)
 	@export RUSTFLAGS='-D warnings' && \
 	echo "🎨 Checking formatting..." && \
 	cargo fmt --all -- --check && \
+	echo "🔢 Checking release versions..." && \
+	bash scripts/verify-release-versions.sh && \
 	echo "📎 Running clippy (all features)..." && \
 	cargo clippy --workspace --all-features --all-targets --no-deps -- -D warnings && \
 	echo "📎 Running clippy (no default features)..." && \
@@ -95,6 +97,17 @@ deny: ensure-cargo-deny ## Run cargo deny checks.
 outdated: ensure-cargo-outdated ## Check for outdated dependencies for the root package only.
 	@echo "Checking for outdated dependencies..."
 	@cargo outdated --root-deps-only
+
+# Check that every version-bearing file agrees with Cargo.toml.
+.PHONY: versions
+versions: ## Verify versions against Cargo.toml and test the release-page steps.
+	@bash scripts/verify-release-versions.sh
+	@python3 scripts/test-release-highlights.py
+
+# Record the README's terminal demo with VHS (needs vhs, ttyd and ffmpeg).
+.PHONY: demo
+demo: ## Generate the terminal demo GIF using VHS.
+	vhs .github/demo.tape
 
 # Installation checks and setups
 .PHONY: ensure-clippy ensure-rustfmt ensure-cargo-fix ensure-cargo-deny ensure-cargo-outdated

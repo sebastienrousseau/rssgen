@@ -56,6 +56,30 @@ jobs:
       secrets: inherit
   
   # ----------------------------------------------------------------------
+  # Release versions: every version-bearing file (Cargo.lock, the oxml
+  # pin, CHANGELOG.md, the release notes, the README's install snippets
+  # and MSRV statements) must agree with Cargo.toml before release-plz
+  # tags.
+  # ----------------------------------------------------------------------
+  versions:
+    name: Release versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          show-progress: false
+      - name: Verify release versions
+        run: bash scripts/verify-release-versions.sh
+      # The release-page job's steps, run against stub tools.
+      - name: Test the release-page steps
+        run: python3 scripts/test-release-highlights.py
+
+  # ----------------------------------------------------------------------
   # MSRV: the published `rust-version = "1.89.0"` floor must keep
   # building. Without this lane, transient dep updates can silently
   # push the effective MSRV without anyone noticing. Raised from 1.88

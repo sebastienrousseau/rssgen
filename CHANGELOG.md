@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.0.15](https://github.com/sebastienrousseau/rssgen/compare/v0.0.14...v0.0.15) - 2026-12-09
+
 ### Security
 
 - **`oxml` is pinned to `=0.0.22`** (from `0.0.13`), so no version

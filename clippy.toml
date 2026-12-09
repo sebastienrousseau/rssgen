@@ -9,3 +9,7 @@
 # Allow the duplicate for `syn` specifically rather than switching off
 # the whole lint, so a genuinely avoidable duplication still fails CI.
 allowed-duplicate-crates = ["syn"]
+
+# The crate docs include README.md, which names these proper nouns in
+# prose. `".."` keeps Clippy's default list.
+doc-valid-idents = ["CodeQL", "OpenSSF", "SemVer", "XPath", ".."]

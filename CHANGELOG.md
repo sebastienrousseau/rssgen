@@ -6,6 +6,29 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- **`oxml` is pinned to `=0.0.22`** (from `0.0.13`), so no version
+  affected by these advisories resolves:
+  - [GHSA-ccjf-58vf-f66c](https://github.com/sebastienrousseau/oxml/security/advisories/GHSA-ccjf-58vf-f66c):
+    entity references in `<!ATTLIST>` defaults could make the parser
+    spend unbounded time (fixed in oxml 0.0.21).
+  - [GHSA-jxm2-mmgm-ggm5](https://github.com/sebastienrousseau/oxml/security/advisories/GHSA-jxm2-mmgm-ggm5):
+    the streaming reader's memory grew without bound with the number
+    of distinct names in a document (fixed in oxml 0.0.22).
+
+  `parse_rss` reads untrusted feeds with oxml's streaming reader. No
+  rss-gen code changes were needed.
+
+### Dependencies
+
+- The lockfile moves `serde_json` 1.0.150 -> 1.0.157 (RUSTSEC-2026-0649,
+  RUSTSEC-2026-0650, RUSTSEC-2026-0659; dev-only, through `criterion`)
+  and `serde`, `serde_core`, `serde_derive` off the yanked 1.0.229 to
+  1.0.230.
+- The GitHub Actions group (Dependabot #92), and the docs job's
+  `pipelines` `docs.yml` is pinned by commit hash instead of `@main`.
+
 ### Changed
 
 - **The API docs move to docs.rssgen.co**, on Cloudflare Workers instead

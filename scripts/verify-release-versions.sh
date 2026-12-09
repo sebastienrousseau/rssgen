@@ -150,6 +150,17 @@ if changelog.is_file():
     else:
         bad("CHANGELOG.md", f"no [v{version}] heading — still under [Unreleased]?")
 
+# The release page's Highlights come from docs/release-notes/<version>.md
+# (the release-page job in release-plz.yml); without the file the crate
+# would publish and the page would fail.
+notes = root / "docs" / "release-notes" / f"{version}.md"
+if not notes.is_file():
+    bad(f"docs/release-notes/{version}.md", "missing")
+elif not re.search(r"^## Highlights", notes.read_text(encoding="utf-8"), re.M):
+    bad(f"docs/release-notes/{version}.md", "no '## Highlights' section")
+else:
+    ok(f"docs/release-notes/{version}.md", "has a Highlights section")
+
 # Install snippets naming this crate: the README and every page under
 # docs/.
 snippet_files = [root / "README.md", root / "crates" / name / "README.md"]

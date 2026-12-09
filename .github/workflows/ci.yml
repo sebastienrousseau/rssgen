@@ -57,8 +57,9 @@ jobs:
   
   # ----------------------------------------------------------------------
   # Release versions: every version-bearing file (Cargo.lock, the oxml
-  # pin, CHANGELOG.md, the README's install snippets and MSRV
-  # statements) must agree with Cargo.toml before release-plz tags.
+  # pin, CHANGELOG.md, the release notes, the README's install snippets
+  # and MSRV statements) must agree with Cargo.toml before release-plz
+  # tags.
   # ----------------------------------------------------------------------
   versions:
     name: Release versions
@@ -74,6 +75,9 @@ jobs:
           show-progress: false
       - name: Verify release versions
         run: bash scripts/verify-release-versions.sh
+      # The release-page job's steps, run against stub tools.
+      - name: Test the release-page steps
+        run: python3 scripts/test-release-highlights.py
 
   # ----------------------------------------------------------------------
   # MSRV: the published `rust-version = "1.89.0"` floor must keep

@@ -10,7 +10,11 @@
 # Conventional Commits — generates the CHANGELOG from `feat:` / `fix:`
 # / `chore:` prefixes per Keep a Changelog 1.1.0.
 changelog_update = true
-git_release_enable = true
+# release-plz tags and publishes; the GitHub release page is made by the
+# `release-page` job in .github/workflows/release-plz.yml, in the
+# release standard's shape (highlights, PR list, checksums, SBOM and
+# provenance), which release-plz's own release cannot produce.
+git_release_enable = false
 
 # Publish to crates.io.
 publish = true
@@ -20,19 +24,8 @@ publish = true
 # with a future workspace split.)
 release = true
 
-# Tag + release naming.
+# Tag naming.
 git_tag_name = "v{{ version }}"
-git_release_name = "v{{ version }}"
-
-# release-plz writes release notes by extracting the matching CHANGELOG
-# section between the previous tag and the new one.
-git_release_body = """
-{% if release_body -%}
-{{ release_body }}
-{% else %}
-See the [CHANGELOG]({{ changelog_url }}) for the full diff.
-{% endif %}
-"""
 
 [changelog]
 header = """

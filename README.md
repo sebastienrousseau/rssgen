@@ -634,7 +634,7 @@ make ci                                       # fmt, clippy, docs, tests, cargo 
 cargo test --workspace --all-features         # 204 tests, plus the doctests
 cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo fmt --all -- --check
-make versions                                 # README, CHANGELOG and lockfile agree with Cargo.toml
+make versions                                 # version agreement, and the release-page steps against stubs
 cargo bench --bench benchmark                 # Criterion harness
 make demo                                     # re-record .github/demo.gif with VHS
 cargo +nightly fuzz run fuzz_rss_parsing      # needs cargo-fuzz
@@ -715,6 +715,7 @@ CI test run.
 | [`docs/POLICIES.md`](https://github.com/sebastienrousseau/rssgen/blob/main/docs/POLICIES.md) | MSRV, versioning, output stability, deprecation and support policy. |
 | [`docs/COMPARISON.md`](https://github.com/sebastienrousseau/rssgen/blob/main/docs/COMPARISON.md) | rss-gen against `rss`, `atom_syndication` and `feed-rs`, with sources. |
 | [`docs/BENCHMARKS.md`](https://github.com/sebastienrousseau/rssgen/blob/main/docs/BENCHMARKS.md) | Benchmark method, environment and full results. |
+| [`docs/release-notes/`](https://github.com/sebastienrousseau/rssgen/tree/main/docs/release-notes) | Per-release highlights; the release page's Highlights section is taken from these. |
 | [`docs/MIGRATION-0.0.5-to-0.0.6.md`](https://github.com/sebastienrousseau/rssgen/blob/main/docs/MIGRATION-0.0.5-to-0.0.6.md) | Mechanical migration guide for the v0.0.6 API breaks (`ValidationErrors` payload, `parse_date` return type, removed deps). |
 | [`docs/adr/`](https://github.com/sebastienrousseau/rssgen/tree/main/docs/adr) | Architecture Decision Records: structured `ValidationError`, `time`-only date stack, Atom as a sibling module. |
 | [`.github/SECURITY.md`](https://github.com/sebastienrousseau/rssgen/blob/main/.github/SECURITY.md) | Coordinated-disclosure policy. |

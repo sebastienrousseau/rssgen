@@ -38,7 +38,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   page gets a 404 status, and doc.rssgen.co answers with a 301 to the
   same path on docs.rssgen.co.
 
-## [0.0.14] - Unreleased
+## [0.0.14] - 2026-12-06
 
 ### Added
 

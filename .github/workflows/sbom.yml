@@ -2,9 +2,9 @@ name: SBOM
 
 # Generates a CycloneDX SBOM (Software Bill of Materials) for every
 # push to main and every tagged release. CycloneDX is the
-# OWASP-stewarded format that procurement teams ask for; the JSON
-# artifact is attached to releases for downstream supply-chain
-# verification.
+# OWASP-stewarded format that procurement teams ask for. Releases get
+# their SBOM from the release-page job in release-plz.yml, which lists
+# every asset's checksum; this workflow keeps the build artifact only.
 
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write   # attach SBOM to releases
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v5
         with:
@@ -59,11 +59,3 @@ jobs:
             rss-gen.sbom.cdx.json
             rss-gen.sbom.cdx.xml
           retention-days: 90
-
-      - name: Attach SBOM to release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
-        with:
-          files: |
-            rss-gen.sbom.cdx.json
-            rss-gen.sbom.cdx.xml

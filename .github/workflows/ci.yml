@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   ci:
-    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@b73a5af562ddcf95b021cbafd22a583a78dde4a4 # v0.0.6
+    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@bc5f32fbf640915cb3fb56a9cf907f308f80fcc6 # v0.0.8
     with:
       rust-version: 'stable'
       # Cross-OS matrix (macOS + Windows) runs in addition to the
@@ -34,7 +34,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-    uses: sebastienrousseau/pipelines/.github/workflows/security.yml@b73a5af562ddcf95b021cbafd22a583a78dde4a4 # v0.0.6
+    uses: sebastienrousseau/pipelines/.github/workflows/security.yml@bc5f32fbf640915cb3fb56a9cf907f308f80fcc6 # v0.0.8
     with:
       language: rust
 
@@ -47,7 +47,7 @@ jobs:
         actions: read
         pages: write
         id-token: write
-      uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@15f83af79eb458b313b6f9578c95dd49934c03ef # main 2026-12-07
+      uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@bc5f32fbf640915cb3fb56a9cf907f308f80fcc6 # main 2026-12-07
       with:
         type: rust
         redirect-crate: rss_gen
@@ -189,7 +189,7 @@ jobs:
         with:
           key: llvm-cov
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2
+      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2
         with:
           tool: cargo-llvm-cov
       - name: cargo llvm-cov

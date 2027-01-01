@@ -189,7 +189,7 @@ jobs:
         with:
           key: llvm-cov
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2
         with:
           tool: cargo-llvm-cov
       - name: cargo llvm-cov
@@ -198,7 +198,7 @@ jobs:
             --lcov --output-path lcov.info \
             --ignore-filename-regex '(tests/|examples/|benches/|fuzz/)'
       - name: Upload to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v5
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v5
         with:
           files: lcov.info
           token: ${{ secrets.CODECOV_TOKEN }}
